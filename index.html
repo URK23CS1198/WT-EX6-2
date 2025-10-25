@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheGST - GST Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">🧾</div>
+                <div class="brand-text">
+                    <h1>TheGST</h1>
+                    <p>Calculate Taxes, Simplify Business</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#calculator">Calculator</a></li>
+                    <li><a href="#rates">GST Rates</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Landing Page Section -->
+    <section class="landing" id="home">
+        <div class="landing-content">
+            <h2>GST Calculation Made Easy</h2>
+            <p>Calculate Goods and Services Tax instantly for your business. Accurate, fast, and reliable GST calculations at your fingertips!</p>
+            <a href="#calculator" class="cta-button">Calculate GST</a>
+        </div>
+    </section>
+
+    <!-- GST Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="calculator-container">
+            <h2>GST Calculator</h2>
+            <p class="subtitle">Calculate GST for any amount with different tax rates</p>
+            
+            <div class="calculator-grid">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="actualAmount">💵 Actual Amount (₹)</label>
+                        <input type="number" id="actualAmount" placeholder="Enter amount (e.g., 10000)" min="0" step="0.01">
+                        <span class="helper-text">Enter the base amount before GST</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gstRate">📊 GST Rate (%)</label>
+                        <select id="gstRate">
+                            <option value="0">0% - Exempted</option>
+                            <option value="0.25">0.25% - Precious Stones</option>
+                            <option value="3">3% - Gold, Silver</option>
+                            <option value="5">5% - Essential Items</option>
+                            <option value="12">12% - Standard Goods</option>
+                            <option value="18" selected>18% - Most Goods & Services</option>
+                            <option value="28">28% - Luxury Items</option>
+                        </select>
+                        <span class="helper-text">Select applicable GST rate</span>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>📝 GST Calculation Formula:</h4>
+                        <div class="formula">
+                            <p><strong>GST Amount = (Actual Amount × GST Rate) / 100</strong></p>
+                            <p><strong>Total Amount = Actual Amount + GST Amount</strong></p>
+                        </div>
+                        <div class="gst-types">
+                            <p><strong>GST Components:</strong></p>
+                            <ul>
+                                <li><strong>CGST:</strong> Central GST (50% of total GST)</li>
+                                <li><strong>SGST:</strong> State GST (50% of total GST)</li>
+                                <li><strong>IGST:</strong> Integrated GST (Interstate transactions)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button id="calculateBtn" class="calculate-btn">🧮 Calculate GST</button>
+                    <button id="resetBtn" class="reset-btn">🔄 Reset</button>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section">
+                    <h3>💰 Calculation Results</h3>
+                    
+                    <div class="result-card">
+                        <div class="result-item actual">
+                            <div class="result-icon">💵</div>
+                            <div class="result-details">
+                                <p class="result-label">Actual Amount (Before GST)</p>
+                                <p class="result-value" id="displayActual">₹0.00</p>
+                            </div>
+                        </div>
+
+                        <div class="plus-icon">+</div>
+
+                        <div class="result-item gst">
+                            <div class="result-icon">🧾</div>
+                            <div class="result-details">
+                                <p class="result-label">GST Amount</p>
+                                <p class="result-value gst-color" id="displayGST">₹0.00</p>
+                                <p class="gst-breakdown" id="gstBreakdown"></p>
+                            </div>
+                        </div>
+
+                        <div class="equals-icon">=</div>
+
+                        <div class="result-item total">
+                            <div class="result-icon">💰</div>
+                            <div class="result-details">
+                                <p class="result-label">Total Amount (With GST)</p>
+                                <p class="result-value total-color" id="displayTotal">₹0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-table">
+                        <h4>📋 Detailed Breakdown</h4>
+                        <table>
+                            <tr>
+                                <th>Component</th>
+                                <th>Amount</th>
+                            </tr>
+                            <tr>
+                                <td>Base Amount</td>
+                                <td id="tableActual">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td id="cgstLabel">CGST (0%)</td>
+                                <td id="cgstAmount">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td id="sgstLabel">SGST (0%)</td>
+                                <td id="sgstAmount">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total GST</strong></td>
+                                <td><strong id="tableGST">₹0.00</strong></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Final Amount</strong></td>
+                                <td><strong id="tableTotal">₹0.00</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 TheGST. All rights reserved. | Making Tax Calculations Simple 📊</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
